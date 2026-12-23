@@ -232,7 +232,7 @@ endfunction()
 # laid out like Microsoft's release archives.
 if(NOT TARGET onnxruntime::onnxruntime AND NOT DEFINED ONNXRUNTIME_DIR)
     if(NOT DEFINED ONNXRUNTIME_VERSION)
-        set(ONNXRUNTIME_VERSION "1.22.0")
+        set(ONNXRUNTIME_VERSION "1.19.2")
     endif()
 
     # ONNXRUNTIME_PREFIX names the directory, ONNXRUNTIME_RID is the platform
@@ -356,12 +356,13 @@ endif()
 include(ClangTidy.cmake)
 # ---- libpiper ---
 
-add_library(piper SHARED
+add_library(piper STATIC
     ${CMAKE_CURRENT_SOURCE_DIR}/src/piper.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/chinese_phonemizer.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/japanese_phonemizer.cpp
 )
 enable_clang_tidy(piper)
+target_compile_options(piper PRIVATE -fPIC)
 
 add_dependencies(piper espeak_ng_external openjtalk_external)
 target_include_directories(piper PUBLIC

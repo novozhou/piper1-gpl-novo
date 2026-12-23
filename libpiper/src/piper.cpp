@@ -157,7 +157,7 @@ auto piper_create_with_options(const piper_create_options *options)
     phoneme_type = config["phoneme_type"].get<PhonemeType>();
   }
 
-  if (phoneme_type == PhonemeType::Espeak &&
+  if (final_espeak_data_path && phoneme_type == PhonemeType::Espeak &&
       espeak_Initialize(AUDIO_OUTPUT_SYNCHRONOUS, 0, final_espeak_data_path,
                         0) < 0) {
     return nullptr;
@@ -400,7 +400,7 @@ auto piper_create_with_options(const piper_create_options *options)
   synth->session_options.DisableCpuMemArena();
   synth->session_options.DisableMemPattern();
   synth->session_options.DisableProfiling();
-  synth->session_options.SetIntraOpNumThreads(default_intra_op_threads());
+  synth->session_options.SetIntraOpNumThreads(1);
   synth->session_options.SetInterOpNumThreads(1);
   synth->session_options.SetGraphOptimizationLevel(
       GraphOptimizationLevel::ORT_ENABLE_BASIC);
