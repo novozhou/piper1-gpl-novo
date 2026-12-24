@@ -345,6 +345,7 @@ endif()
 
 if(DEFINED ONNXRUNTIME_DIR)
     find_library(ONNXRUNTIME_LIB NAMES onnxruntime PATHS ${ONNXRUNTIME_DIR}/lib REQUIRED)
+    # set(ONNXRUNTIME_LIB "${ONNXRUNTIME_DIR}/lib/libonnxruntime.so")
     add_library(onnxruntime::onnxruntime UNKNOWN IMPORTED)
     set_target_properties(onnxruntime::onnxruntime PROPERTIES
         IMPORTED_LOCATION ${ONNXRUNTIME_LIB}
